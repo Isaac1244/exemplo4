@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exemplo 4</title>
+    <style>
+        body {
+            background-color: antiquewhite;
+            text-align: center;
+        }
+
+        h1, p {
+            color: rgb(100, 100, 100);
+        }
+
+        button, input {
+            color: rgb(80, 25, 80);
+            background-color: rgb(0, 183, 255);
+        }
+    </style>
+</head>
+
+<body>
+    <h1>BEM VINDO MEU NOBRE</h1>
+    <p>
+        Digite sua idade e veja sua faixa etária
+    </p>
+    <input id="input" placeholder="Digite sua idade: " type="number">
+    <input id="input2" type="number">
+    <br>
+    <br>
+    <button onclick="cmc()">10</button>
+    <br>
+    <br>
+    <button onclick="fruta()">Idade</button>
+    <br>
+    <br>
+    <button onclick="calculo()">Calcule</button>
+    <br>
+    <br>
+    <button onclick="par()">Par ou Ímpar?</button>
+    <h3 id="res"></h3>
+    <div id="img"></div>
+    <script>
+        function cmc() {
+            let n = prompt("Digite seu numero: ");
+            console.log(n);
+            if (n > 10) {
+                alert("O número é maior que 10")
+            } else if (n == 10) {
+                alert("É o 10");
+            } else {
+                alert("O número é menor que 10");
+            }
+        }
+
+
+
+        function fruta() {
+            let idadeUser = document.getElementById("input").value;
+            idadeUser = parseInt(idadeUser);
+            console.log(idadeUser);
+            if (idadeUser < 12) {
+                console.log("O usuário é uma criança");
+                alert("Você é uma criança");
+            } else if (idadeUser < 18) {
+                console.log("O usuário é um adolescente");
+                alert("Você é um adolescente");
+            } else if (idadeUser < 60) {
+                console.log("O usuário é um adulto");
+                alert("Você é um adulto");
+            } else {
+                console.log("O usuário é um idoso");
+                alert("Você é um idoso");
+            }
+        }
+
+
+        let test = 0;
+        function calculo() {
+            let n1 = parseInt(document.getElementById("input").value);
+            console.log(n1);
+            let n2 = parseInt(document.getElementById("input2").value);
+            console.log(n2);
+
+            console.log(n1 + n2);
+            document.getElementById("res").textContent = "O resultado é: " + (n1 + n2);
+
+            document.getElementById("img").innerHTML = '<img src="https://upload.wikimedia.org/wikipedia/pt/2/2e/Jornal_Nacional.png" alt="Jornal Nacional">';
+            //document.getElementById("img")
+        }
+
+        function par() {
+            if (document.getElementById("input").value % 2 == 0) {
+                document.getElementById("img").innerHTML = '<h1>O NÚMERO É PAR</h1><br><img src="https://th.bing.com/th/id/R.cd7f6c3d24e248a4f5c2d33b2237a143?rik=9xtbrBwZkDjP%2bw&riu=http%3a%2f%2ffarm4.staticflickr.com%2f3261%2f2553314429_7b5b214fa7_z.jpg&ehk=ttTQFZGFO25F%2bkaMdh338TOAZOATpV8MqvUqd7BEHrc%3d&risl=&pid=ImgRaw&r=0" height="200px"><img src="https://tse1.mm.bing.net/th/id/OIP.ZJ6kCSj-aKL1i0TqSBPkIAHaE7?rs=1&pid=ImgDetMain" height="200px" alt="Par"><img src="https://img.freepik.com/vetores-premium/emoticon-de-pulso-para-cima-piscando_1303870-100.jpg?semt=ais_items_boosted&w=740" height="200px" alt="Joinha">';
+            } else {
+                document.getElementById("img").innerHTML = '<h1>O NÚMERO É ÍMPAR</h1><br><img src="https://thumbs.dreamstime.com/b/o-homem-est%C3%A1-apontando-e-rindo-%C3%A9-overweighted-vestindo-um-b-102657859.jpg" height="200px"><img src="https://tse3.mm.bing.net/th/id/OIP.mhjPSgwNB8bo2Ad7YQh10wHaE7?rs=1&pid=ImgDetMain" height="200px" alt="homem aflito"><img src="https://th.bing.com/th/id/OIP.bSxpORh4sCt7fpsMa7k4dAHaHI?rs=1&pid=ImgDetMain" height="200px" alt="Desjoinha">';
+            }
+        }
+    </script>
+</body>
+
+</html>
